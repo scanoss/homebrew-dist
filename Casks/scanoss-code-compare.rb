@@ -1,6 +1,6 @@
 cask "scanoss-code-compare" do
-  version "0.13.3" # Updated by GitHub Actions
-  sha256 "3ddd722b6790a69e5b37d1fa005d07e2c47a63d1a803428280f72d76a57903c0" # Updated by GitHub Actions
+  version "0.14.0" # Updated by GitHub Actions
+  sha256 "493745485548b594e4f3b85ab2f886543ae27cac10cf2d516cbae2d852785705" # Updated by GitHub Actions
 
   url "https://github.com/scanoss/scanoss.cc/releases/download/v#{version}/scanoss-cc-mac.zip"
   name "SCANOSS Code Compare"
