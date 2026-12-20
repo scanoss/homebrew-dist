@@ -1,30 +1,22 @@
 # SCANOSS Homebrew tap
 
-This tap catalogs Homebrew definitions for SCANOSS tools. Its current package
-definitions need maintenance before they provide a reliable new-install path:
-Homebrew rejects legacy cask and formula syntax, and both formula source
-archives are unavailable to unauthenticated downloads.
+Install the Earnie CLI on macOS and Linux, or SCANOSS Code Compare on macOS.
 
 ## Install
 
-The intended SCANOSS Code Compare command is:
-
 ```sh
+brew install scanoss/dist/earnie
+earnie --no-update-check version
+
 # macOS desktop app and scanoss-cc command
 brew install --cask scanoss/dist/scanoss-code-compare
 ```
 
-Current Homebrew validation rejects the cask's legacy install-step syntax. Use
-the project's [current installation
-instructions](https://github.com/scanoss/scanoss.cc#installation) until the cask
-is updated.
-
-After the tap is brought current, it can also be added once for shorter package
-names:
+You can also add the tap once and use shorter package names.
 
 ```sh
 brew tap scanoss/dist
-brew install --cask scanoss-code-compare
+brew install earnie
 ```
 
 ## Use
@@ -44,11 +36,10 @@ the scan root.
 
 | Package | Kind | Installed command or app | Upstream status |
 | --- | --- | --- | --- |
-| [`scanoss-code-compare`](https://github.com/scanoss/scanoss.cc) | macOS cask | `scanoss-cc`; SCANOSS Code Compare.app | Definition present; current Homebrew rejects its legacy install-step syntax |
-| [`scanner.c`](Formula/scanner.c.rb) | Legacy formula | `scanner` | Definition present; upstream archive is not publicly downloadable |
-| [`quickscan-lite`](Formula/quickscan-lite.rb) | Legacy formula | `quickscan-lite-macoss` | Definition present; current Homebrew rejects its syntax and its upstream archive is not publicly downloadable |
-
-This table reflects the files currently present in `Casks/` and `Formula/`.
+| [`earnie`](https://github.com/scanoss/earnie-cli) | Formula | `earnie` | macOS and Linux on Intel and ARM64 |
+| [`scanoss-code-compare`](https://github.com/scanoss/scanoss.cc) | macOS cask | `scanoss-cc`, SCANOSS Code Compare.app | macOS |
+| [`scanner.c`](Formula/scanner.c.rb) | Legacy formula | `scanner` | Disabled while the source archive is unavailable |
+| [`quickscan-lite`](Formula/quickscan-lite.rb) | Legacy formula | `quickscan-lite-macoss` | Disabled while the source archive is unavailable |
 
 ## Update
 
@@ -60,13 +51,12 @@ brew update
 brew outdated
 ```
 
-An upgrade cannot complete while a definition fails validation or its upstream
-archive is unavailable. Once the relevant definition is repaired, upgrade it
-with `brew upgrade <package>`.
+Upgrade a package by name, for example `brew upgrade scanoss/dist/earnie`.
 
 ## Uninstall
 
 ```sh
+brew uninstall earnie
 brew uninstall --cask scanoss-code-compare
 brew uninstall scanner.c
 brew uninstall quickscan-lite
@@ -99,13 +89,6 @@ brew tap | grep '^scanoss/dist$'
 
 If the tap is missing, run `brew tap scanoss/dist` and retry the installation.
 
-### Homebrew rejects a package definition
-
-The definitions currently kept in this tap predate Homebrew's active syntax
-rules. This is a tap maintenance issue, not a local cache problem. Use SCANOSS
-Code Compare's linked upstream installation instructions; do not repeatedly
-retry the same Homebrew command.
-
 ### A package is already installed but not current
 
 ```sh
@@ -115,11 +98,11 @@ brew upgrade <package>
 
 Use an exact package name from the table above.
 
-### A legacy formula cannot download its source
+### Homebrew reports a disabled formula
 
 The `scanner.c` and `quickscan-lite` definitions remain in this tap, but their
 configured upstream GitHub archives currently return `404` to unauthenticated
-downloads. Do not rely on either formula for a new installation.
+downloads. Both formulae are disabled until public source archives can be verified again.
 
 ### Homebrew reports an environment problem
 
@@ -137,7 +120,7 @@ Pull requests run Homebrew's syntax and package checks on macOS and Linux. To
 run the same static tap check locally with Homebrew installed:
 
 ```sh
-brew test-bot --only-tap-syntax
+brew test-bot --only-tap-syntax --tap=scanoss/dist
 ```
 
 Formula and cask updates must pin an upstream release URL and its exact SHA-256

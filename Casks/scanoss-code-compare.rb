@@ -11,59 +11,22 @@ cask "scanoss-code-compare" do
   container nested: "scanoss-cc-v#{version}.dmg"
 
   app "scanoss-cc.app", target: "SCANOSS Code Compare.app"
-
-  # Wrapper script that handles both GUI and CLI modes
-  postflight do
-    binary = "#{appdir}/SCANOSS Code Compare.app/Contents/MacOS/scanoss-cc"
-    shimscript = "#{staged_path}/scanoss-cc.wrapper.sh"
-
-    File.write shimscript, <<~EOS
-      #!/bin/bash
-
-      CURRENT_DIR=$(pwd)
-
-      # Handle version flag directly
-      if [ "$1" = "--version" ] || [ "$1" = "-v" ]; then
-        exec "#{binary}" "$@"
-        exit 0
-      fi
-
-      # If no arguments are provided, assume scanning mode and add --scan-root.
-      if [ "$#" -eq 0 ]; then
-        exec "#{binary}" --scan-root "$CURRENT_DIR"
-      fi
-
-      # If the first argument starts with a dash, assume scanning options.
-      first_arg="$1"
-      if [[ "$first_arg" == "-"* ]]; then
-        # Check if --scan-root is already provided.
-        found=0
+  command_wrapper "scanoss-cc", content: <<~BASH
+    #!/bin/bash
+    binary="#{appdir}/SCANOSS Code Compare.app/Contents/MacOS/scanoss-cc"
+    case "$1" in
+      -v|--version) exec "$binary" "$@" ;;
+      ""|-*)
         for arg in "$@"; do
-          if [ "$arg" = "--scan-root" ]; then
-            found=1
-            break
+          if [[ "$arg" == "--scan-root" ]]; then
+            exec "$binary" "$@"
           fi
         done
-        if [ $found -eq 0 ]; then
-          exec "#{binary}" --scan-root "$CURRENT_DIR" "$@"
-        else
-          exec "#{binary}" "$@"
-        fi
-      else
-        # Otherwise, assume subcommand mode and pass arguments as-is.
-        exec "#{binary}" "$@"
-      fi
-    EOS
-
-    FileUtils.chmod "+x", shimscript
-
-    FileUtils.ln_sf shimscript, "#{HOMEBREW_PREFIX}/bin/scanoss-cc"
-  end
-
-  uninstall_postflight do
-    # Remove the CLI symlink on uninstall
-    FileUtils.rm("#{HOMEBREW_PREFIX}/bin/scanoss-cc") if File.symlink?("#{HOMEBREW_PREFIX}/bin/scanoss-cc")
-  end
+        exec "$binary" --scan-root "$PWD" "$@"
+        ;;
+      *) exec "$binary" "$@" ;;
+    esac
+  BASH
 
   zap trash: [
     "~/Library/Application Support/SCANOSS Code Compare",

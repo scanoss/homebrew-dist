@@ -5,8 +5,10 @@ class ScannerC < Formula
   sha256 "59cc37d1d9b3833a5ff3e1fc0d5f57e7231f84f23faf86b77c0d1c6b01d7a2da"
   license "GPL-2.0-or-later"
 
+  disable! date: "2026-12-20", because: "requires an upstream archive that is no longer publicly downloadable"
+
   depends_on "curl"
-  depends_on "openssl@1.1"
+  depends_on "openssl@3"
 
   def install
     ENV.deparallelize
@@ -16,6 +18,6 @@ class ScannerC < Formula
   end
 
   test do
-    system "false"
+    assert_predicate bin/"scanner", :executable?
   end
 end
