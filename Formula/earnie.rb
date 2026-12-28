@@ -4,21 +4,21 @@ class Earnie < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/scanoss/earnie-cli/releases/download/v0.23.0/earnie_0.23.0_darwin_arm64.tar.gz"
-      sha256 "2a4b0480069c48798d375cbe552590c0e968f297a57c019bd0dbc7a7d2a6e7ee"
+      url "https://github.com/scanoss/earnie-cli/releases/download/v0.24.0/earnie_0.24.0_darwin_arm64.tar.gz"
+      sha256 "b4f52a6bd662b6869282a275c5dd3dfabb6ff545ac155797e00dabe153832988"
     else
-      url "https://github.com/scanoss/earnie-cli/releases/download/v0.23.0/earnie_0.23.0_darwin_amd64.tar.gz"
-      sha256 "477120bf9360a621fc8633716107dc36aa687e1b7698f7dd86dfd15576fa912f"
+      url "https://github.com/scanoss/earnie-cli/releases/download/v0.24.0/earnie_0.24.0_darwin_amd64.tar.gz"
+      sha256 "8126fb63e185fa6c845db5a546fe04d8d18b9f14c0b616b47c30b8f3e86e5c16"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/scanoss/earnie-cli/releases/download/v0.23.0/earnie_0.23.0_linux_arm64.tar.gz"
-      sha256 "b322a19b5699c945b3f9b23971e3a6f6d60c73f6ac15d2708f99c94e1061e533"
+      url "https://github.com/scanoss/earnie-cli/releases/download/v0.24.0/earnie_0.24.0_linux_arm64.tar.gz"
+      sha256 "76294159e63417513a81f7c747b1b1a0865345023273909f20d3add38ff50fde"
     else
-      url "https://github.com/scanoss/earnie-cli/releases/download/v0.23.0/earnie_0.23.0_linux_amd64.tar.gz"
-      sha256 "a281746c00313b5abd9899e17f081e1cd8fff852f0f155e43bd0aff914f58dd9"
+      url "https://github.com/scanoss/earnie-cli/releases/download/v0.24.0/earnie_0.24.0_linux_amd64.tar.gz"
+      sha256 "80713dfa6716ffb131570ee55c231debc5dfb083aa4d45640b0c6ccfd93d5d72"
     end
   end
 
